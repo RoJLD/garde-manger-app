@@ -1,0 +1,7 @@
+{
+  "kit_version": "0.20.0",
+  "app": "garde-manger",
+  "template": "web",
+  "bucket": "data/bucket",
+  "pieces": ["install", "claude", "bucket", "devkit", "runtime", "ui", "bus", "web", "launch", "pwa", "push"]
+}

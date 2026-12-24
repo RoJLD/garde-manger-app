@@ -1,0 +1,33 @@
+{
+    "stamp_version":  1,
+    "package":  "@hub/web-kit",
+    "version":  "0.8.0",
+    "kit_version":  "0.20.0",
+    "hash":  "sha256-bd12ee4d9152426a037a949f67909bd4999235bad5ef9fca4be94b5e6b0f77d4",
+    "files":  {
+                  "README.md":  "b1a1ba90cc0686a3035bfd3e7bfc7ee329bf15866dfcc66227010899b64b66f8",
+                  "package.json":  "6c7561afc42b4e33cead1c80e46029d367a2e108d7f443dc9938f98d87c81964",
+                  "src/ai/cap.ts":  "f80179e876cf773df9f123be3e38b27fd71c5b743eaf93cde364f31d85dde7b7",
+                  "src/ai/contract.ts":  "8ceacbbde71a1c6ad4dcb21cf87caf0f4b3b7745f081fb671755920aa9d012c2",
+                  "src/ai/handler.ts":  "40099795cb13622bd46e2216af284045f4fe90f4285c21950231cce659bf63b2",
+                  "src/ai/index.ts":  "54399ceb4147cba9d1905d888dead6bef507be89d0579306cf631d87f40ffafb",
+                  "src/ai/node.ts":  "37a4eb3bf8c4a7a14fceb313310678ecc1de93cd82fae553b5604cf67591f0ec",
+                  "src/ai/runner.ts":  "b34640386fff026f11adfbe24aea2ff5617b48d45f7156f3b9e19b07e9deb5dd",
+                  "src/client/fixture.js":  "a800b0126f4dada676af2651db58a21fd5edf378fe4d6720d9d7c8560724191b",
+                  "src/client/outbox.js":  "24db5bb58fdd4826b52aa2d7f0845c3bab9c566a3a5403b49d3e431e27aa6202",
+                  "src/client/push.js":  "67cf408f6033ddad7a756ce846cb552009f6f552c2fabd536ef7350caf7fb864",
+                  "src/dev/node.ts":  "12ffa10890a826c4a7574e31719376522450d0d02f170469f7d1acf7beee01e7",
+                  "src/face/mask.js":  "95bd51d67447d781e14af931bd92740397f4dae64c60498b8633fbd19e1c99a5",
+                  "src/ingest/index.ts":  "af43543438fe6e4354d471b0b525b906dad822f3e95e65bcb6f2d761d68fdaf3",
+                  "src/push/index.ts":  "d2f625d57d05005d21d85d588fee2cd501e5ef76f74e1710985860abde2b60f2",
+                  "src/push/node.ts":  "6ad4ada6c6b6459a0df6fe1494799b442b131e463de5514251ac1eb9eb410ce1",
+                  "src/server/headers.ts":  "eec05289dfc2479cff242a07db0a818ea2da2f43fbb85fc8bc2d1479e3063fa3",
+                  "src/server/limit.ts":  "340b7040e073722e0db23e67ab3810fd8f1df7e6f67038bc29bd2970c02a0e94",
+                  "src/server/node.ts":  "c466cdcdaa9bf92930f31702c4cd4be0bff7a7f7fcdec98c8d7157872e05fb8e",
+                  "src/server/worker.ts":  "09508196f03c0ea4a7d2d0c9f82c4a71f1f549d2625cb7f807bff8b0893dc378",
+                  "src/store/db.ts":  "e8669512e8deb52000340fe9c645cf21dfb270373f20f3f5e18551c7abc89a58",
+                  "src/store/sqlite-node.ts":  "9c2772d09bc96f5ed14710c2dfa5cf6fff73004b08acc5e37f3b8edee7c1e80d",
+                  "src/testing.ts":  "d833884029970ca2040209c28bf4d8e7a4f495efdfb607d7f2e2607a54bae66a"
+              },
+    "note":  "Written by hub.ps1 kit-update from hub-apps kit/web (ADR-017). Do not edit this folder: change kit/web in hub-apps, then run kit-update."
+}

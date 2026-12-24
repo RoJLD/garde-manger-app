@@ -1,0 +1,120 @@
+/* The hub kit's base CSS (kit 0.18.0, hub-apps ADR-056; brain wi-brain-hub-ui-tokens): the classes the kit
+   pages repeat, on the role tokens of tokens.css (load it first). Native HTML first (UI-4): <dialog>, <details>,
+   popover and these classes; no component library. Every rule sits in :where(), so it weighs nothing and an app's own
+   rule of the same name wins. Targets 44 px, a visible focus, both themes, motion on the tokens and none under
+   prefers-reduced-motion. */
+
+/* ---- The page */
+:where(html) { -webkit-text-size-adjust: 100%; }
+:where(body) {
+  margin: 0;
+  background: var(--ui-bg);
+  color: var(--ui-ink);
+  font: var(--ui-text)/1.5 var(--ui-font);
+}
+:where(h1, h2, h3) { line-height: 1.2; margin: 0 0 var(--ui-space-3); }
+:where(h1) { font-size: var(--ui-text-xl); }
+:where(h2) { font-size: var(--ui-text-lg); }
+:where(a) { color: var(--ui-accent); text-underline-offset: 2px; }
+:where(code, kbd, pre) { font-family: var(--ui-font-mono); font-size: 0.9em; }
+:where(:focus-visible) { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+:where([hidden]) { display: none !important; }
+:where(.mute) { color: var(--ui-mute); }
+
+/* ---- Layout: a band is a full-width section, wrap centres its content. */
+:where(.band) { padding: var(--ui-space-5) 0; border-bottom: 1px solid var(--ui-line); }
+:where(.wrap) { max-width: var(--ui-wrap); margin: 0 auto; padding: 0 var(--ui-space-4); }
+:where(.card) {
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  padding: var(--ui-space-4);
+}
+:where(.tag) {
+  display: inline-flex; align-items: center; gap: var(--ui-space-1);
+  padding: 2px var(--ui-space-2);
+  border: 1px solid var(--ui-line); border-radius: 999px;
+  color: var(--ui-mute); font-size: var(--ui-text-sm); white-space: nowrap;
+}
+
+/* ---- Buttons: .btn, .btn.primary; a busy one says so (aria-busy). */
+:where(.btn, button) {
+  min-height: var(--ui-target); min-width: var(--ui-target);
+  padding: 0 var(--ui-space-4);
+  border: 1px solid var(--ui-rule); border-radius: var(--ui-radius);
+  background: var(--ui-panel); color: var(--ui-ink);
+  font: inherit; cursor: pointer;
+  transition: background-color var(--ui-dur-fast) var(--ui-ease-move), border-color var(--ui-dur-fast) var(--ui-ease-move);
+}
+:where(.btn:hover, button:hover) { border-color: var(--ui-accent); }
+:where(.btn.primary) { background: var(--ui-accent); border-color: var(--ui-accent); color: var(--ui-on-accent); }
+:where(.btn:disabled, button:disabled) { opacity: 0.5; cursor: not-allowed; }
+:where(.btn[aria-busy="true"], button[aria-busy="true"]) { cursor: progress; opacity: 0.75; }
+
+/* ---- Tabs (role=tablist / tab / tabpanel) and a segmented control (.seg, buttons with aria-pressed). */
+:where([role="tablist"], .tabs) { display: flex; gap: var(--ui-space-1); border-bottom: 1px solid var(--ui-line); overflow-x: auto; }
+:where([role="tab"]) {
+  min-height: var(--ui-target); padding: 0 var(--ui-space-4);
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+  background: none; color: var(--ui-mute); font: inherit; cursor: pointer;
+  transition: color var(--ui-dur-fast) var(--ui-ease-move), border-color var(--ui-dur-fast) var(--ui-ease-move);
+}
+:where([role="tab"][aria-selected="true"]) { color: var(--ui-ink); border-bottom-color: var(--ui-accent); }
+:where(.seg) { display: inline-flex; border: 1px solid var(--ui-rule); border-radius: var(--ui-radius); overflow: hidden; }
+:where(.seg > button) { border: 0; border-radius: 0; }
+:where(.seg > button + button) { border-left: 1px solid var(--ui-rule); }
+:where(.seg > button[aria-pressed="true"]) { background: var(--ui-accent); color: var(--ui-on-accent); }
+
+/* ---- Tables: .tbl; numbers right-aligned with tabular figures (.num); .scroll for a wide table, .stack to stack
+   the cells on a phone (each td carries data-label). */
+:where(.scroll) { overflow-x: auto; }
+:where(.tbl) { width: 100%; border-collapse: collapse; font-size: var(--ui-text-sm); }
+:where(.tbl th, .tbl td) { padding: var(--ui-space-2) var(--ui-space-3); border-bottom: 1px solid var(--ui-line); text-align: left; vertical-align: top; }
+:where(.tbl th) { color: var(--ui-mute); font-weight: 600; }
+:where(.tbl .num) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 640px) {
+  :where(.tbl.stack thead) { display: none; }
+  :where(.tbl.stack tr) { display: block; padding: var(--ui-space-2) 0; border-bottom: 1px solid var(--ui-line); }
+  :where(.tbl.stack td) { display: flex; justify-content: space-between; gap: var(--ui-space-3); border: 0; padding: var(--ui-space-1) 0; }
+  :where(.tbl.stack td[data-label])::before { content: attr(data-label); color: var(--ui-mute); }
+}
+
+/* ---- Fields and forms: .field wraps a label, its control and a hint. */
+:where(.form) { display: grid; gap: var(--ui-space-4); }
+:where(.field) { display: grid; gap: var(--ui-space-1); }
+:where(.field > label) { font-weight: 600; }
+:where(.field .hint) { color: var(--ui-mute); font-size: var(--ui-text-sm); }
+:where(input, select, textarea) {
+  min-height: var(--ui-target); padding: 0 var(--ui-space-3);
+  border: 1px solid var(--ui-rule); border-radius: var(--ui-radius);
+  background: var(--ui-panel); color: var(--ui-ink); font: inherit;
+}
+:where(textarea) { padding: var(--ui-space-2) var(--ui-space-3); }
+:where(input[type="checkbox"], input[type="radio"]) { min-height: auto; accent-color: var(--ui-accent); }
+:where([aria-invalid="true"]) { border-color: var(--ui-critical); }
+
+/* ---- A figure: a chart or a diagram with its caption. */
+:where(.fig) { margin: 0; display: grid; gap: var(--ui-space-2); }
+:where(.fig figcaption) { color: var(--ui-mute); font-size: var(--ui-text-sm); }
+
+/* ---- Native dialogs and disclosures. */
+:where(dialog) {
+  border: 1px solid var(--ui-line); border-radius: var(--ui-radius);
+  background: var(--ui-panel); color: var(--ui-ink); padding: var(--ui-space-5);
+}
+:where(dialog)::backdrop { background: var(--ui-backdrop); }
+:where(details > summary) { cursor: pointer; min-height: var(--ui-target); display: flex; align-items: center; }
+
+/* ---- Motion: nothing appears cold. .enter (and an opened dialog) fades in from a small shift, on the tokens. */
+@keyframes ui-enter { from { opacity: 0; transform: translateY(var(--ui-shift)); } }
+@keyframes ui-leave { to { opacity: 0; transform: translateY(var(--ui-shift)); } }
+:where(.enter, dialog[open]) { animation: ui-enter var(--ui-dur-base) var(--ui-ease-enter) both; }
+:where(.leave) { animation: ui-leave var(--ui-dur-fast) var(--ui-ease-leave) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
