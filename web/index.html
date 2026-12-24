@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garde-manger</title>
+<meta name="theme-color" content="#2f5d8a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/ui/tokens.css">
+<link rel="stylesheet" href="/ui/base.css">
+<style>
+body{padding-block:var(--ui-space-5)}
+.bar{display:flex;gap:var(--ui-space-2);align-items:center;flex-wrap:wrap;margin:var(--ui-space-4) 0}
+.bar input{flex:1 1 14rem}
+.aisle{margin:var(--ui-space-5) 0 var(--ui-space-2);font-size:var(--ui-text);color:var(--ui-mute)}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:var(--ui-space-2)}
+.items button{width:100%;text-align:left;display:grid;gap:2px;padding:var(--ui-space-2) var(--ui-space-3);min-height:var(--ui-target)}
+.items .sub{color:var(--ui-mute);font-size:var(--ui-text-sm)}
+dialog{width:min(36rem,calc(100vw - 2rem))}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:var(--ui-space-3)}
+.actions{display:flex;gap:var(--ui-space-2);justify-content:flex-end;flex-wrap:wrap}
+.actions .danger{margin-right:auto;color:var(--ui-critical)}
+#error,#p-error,.err{color:var(--ui-critical)}
+footer{margin-top:var(--ui-space-6);font-size:var(--ui-text-sm)}
+.stock-row{display:flex;gap:var(--ui-space-2);align-items:stretch}
+.items .stock-row>button:first-child{flex:1;width:auto;min-width:0}
+.items .stock-row .quick,.places .quick{flex:none;width:auto;display:inline-flex;align-items:center;padding:0 var(--ui-space-3);font-size:var(--ui-text-sm)}
+.places .stock-row{align-items:center;justify-content:space-between}
+.pre{white-space:pre-wrap;margin:0}
+.items li.done strong{color:var(--ui-mute);text-decoration:line-through}
+.buy{display:flex;gap:var(--ui-space-3);align-items:center;padding:var(--ui-space-2) var(--ui-space-3);min-height:var(--ui-target);border:1px solid var(--ui-line);border-radius:var(--ui-radius);background:var(--ui-panel);cursor:pointer}
+.buy input{width:1.4rem;height:1.4rem;flex:none}
+.buy span{display:grid;gap:2px;flex:1}
+.buy.checked strong{color:var(--ui-mute);text-decoration:line-through}
+.buy .sub{color:var(--ui-mute);font-size:var(--ui-text-sm)}
+.buy .quick{flex:none}
+.check{color:var(--ui-serious);font-size:var(--ui-text-sm)}
+#re-error button{margin:var(--ui-space-1) var(--ui-space-1) 0 0}
+textarea{font:inherit;width:100%;box-sizing:border-box}
+.first{border-left:3px solid var(--ui-warn)}
+.first.perime{border-left-color:var(--ui-critical)}
+.empty{color:var(--ui-mute);font-size:var(--ui-text-sm);margin:0}
+.places{display:grid;gap:var(--ui-space-2);margin-top:var(--ui-space-3)}
+</style>
+</head>
+<body class="wrap">
+<h1>Garde-manger</h1>
+<nav role="tablist" aria-label="Écrans">
+  <button role="tab" id="tab-stock" aria-controls="panel-stock" aria-selected="true" type="button">Stock</button>
+  <button role="tab" id="tab-recettes" aria-controls="panel-recettes" aria-selected="false" type="button">Recettes</button>
+  <button role="tab" id="tab-semaine" aria-controls="panel-semaine" aria-selected="false" type="button">Semaine</button>
+  <button role="tab" id="tab-courses" aria-controls="panel-courses" aria-selected="false" type="button">Courses</button>
+  <button role="tab" id="tab-ingredients" aria-controls="panel-ingredients" aria-selected="false" type="button">Ingrédients</button>
+</nav>
+
+<section role="tabpanel" id="panel-stock" aria-labelledby="tab-stock">
+  <form id="quick" class="bar">
+    <input id="quick-text" placeholder="« 2 yaourts frigo », « lait », « 500 g bœuf haché congel »" aria-label="Ajouter au stock" autocomplete="off">
+    <button class="btn primary" type="submit">Ajouter</button>
+  </form>
+  <p id="quick-msg" role="status" hidden></p>
+  <div id="first-box" hidden>
+    <h2 class="aisle">À consommer d'abord</h2>
+    <ul id="first" class="items"></ul>
+  </div>
+  <div id="stock-list"></div>
+  <details>
+    <summary>Les lieux de rangement</summary>
+    <div id="places" class="places"></div>
+    <form id="place-form" class="bar">
+      <input id="place-nom" placeholder="Nouveau lieu : « Cave », « Frigo du garage »" aria-label="Nom du lieu" maxlength="40" required>
+      <select id="place-type" aria-label="Type de lieu"><option value="frigo">Frigo</option><option value="congelateur">Congélateur</option><option value="placard">Placard</option><option value="cellier">Cellier</option><option value="autre">Autre</option></select>
+      <button type="submit">Ajouter le lieu</button>
+    </form>
+    <p id="place-msg" class="err" role="alert" hidden></p>
+  </details>
+</section>
+
+<dialog id="p-editor" aria-labelledby="p-title">
+  <form id="p-form" class="form" method="dialog">
+    <h2 id="p-title">Produit</h2>
+    <div class="row">
+      <div class="field"><label for="p-quantite">Quantité</label><input id="p-quantite" name="quantite" inputmode="decimal"><span class="hint">Vide : un niveau à la place.</span></div>
+      <div class="field"><label for="p-unite">Unité</label><select id="p-unite" name="unite"></select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="p-niveau">Ou un niveau</label><select id="p-niveau" name="niveau"><option value="">—</option><option value="plein">Plein</option><option value="entame">Entamé</option><option value="presque_vide">Presque vide</option></select></div>
+      <div class="field"><label for="p-lieu">Rangé</label><select id="p-lieu" name="lieu_id"></select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="p-date">Date sur l'emballage</label><input id="p-date" name="date" type="date"></div>
+      <div class="field"><label for="p-ouvert">Ouvert le</label><input id="p-ouvert" name="ouvert_le" type="date"></div>
+    </div>
+    <p id="p-error" role="alert" hidden></p>
+    <div class="actions">
+      <button id="p-remove" class="danger" type="button">Fini</button>
+      <button id="p-cancel" type="button">Annuler</button>
+      <button class="btn primary" type="submit">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<section role="tabpanel" id="panel-recettes" aria-labelledby="tab-recettes" hidden>
+  <div class="bar">
+    <input id="r-search" type="search" placeholder="Chercher une recette (titre, mot-clé, ingrédient)" aria-label="Chercher une recette">
+    <label><input id="r-avec" type="checkbox"> Avec ce que j'ai</label>
+    <button id="r-add" class="btn primary" type="button">Nouvelle recette</button>
+  </div>
+  <p id="r-count" class="mute"></p>
+  <ul id="r-list" class="items"></ul>
+</section>
+
+<dialog id="r-view" aria-labelledby="rv-title">
+  <div class="form">
+    <h2 id="rv-title">Recette</h2>
+    <p id="rv-sub" class="mute"></p>
+    <div class="bar">
+      <label for="rv-portions">Pour</label>
+      <input id="rv-portions" type="number" min="1" max="100" inputmode="numeric" style="flex:0 0 6rem">
+      <span>portions</span>
+      <button id="rv-fav" type="button"></button>
+    </div>
+    <h3>Ingrédients</h3>
+    <ul id="rv-ingredients"></ul>
+    <div id="rv-steps-box"><h3>Étapes</h3><p id="rv-steps" class="pre"></p></div>
+    <div id="rv-notes-box"><h3>Notes</h3><p id="rv-notes" class="pre"></p></div>
+    <div id="rv-variants-box"><h3>Variantes</h3><p id="rv-variants" class="pre"></p></div>
+    <p id="rv-source" class="mute"></p>
+    <div class="actions">
+      <button id="rv-remove" class="danger" type="button">Supprimer</button>
+      <button id="rv-close" type="button">Fermer</button>
+      <button id="rv-edit" class="btn primary" type="button">Modifier</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="r-editor" aria-labelledby="re-title">
+  <form id="r-form" class="form" method="dialog">
+    <h2 id="re-title">Recette</h2>
+    <details id="re-read" hidden>
+      <summary>Lire une recette avec Claude</summary>
+      <div class="form">
+        <div class="field"><label for="re-read-text">Texte de la recette</label><textarea id="re-read-text" rows="5" maxlength="20000" placeholder="Colle ici une recette copiée d'un site, d'un message ou d'un document."></textarea></div>
+        <div class="field" id="re-read-photo-box" hidden><label for="re-read-photo">Ou une photo de la page</label><input id="re-read-photo" type="file" accept="image/jpeg,image/png,image/webp"></div>
+        <p id="re-read-hint" class="hint mute"></p>
+        <div class="actions"><button id="re-read-go" type="button">Lire avec Claude</button></div>
+      </div>
+    </details>
+    <p id="re-read-msg" role="status" hidden></p>
+    <div class="field"><label for="re-titre">Titre</label><input id="re-titre" name="titre" required maxlength="120"></div>
+    <div class="row">
+      <div class="field"><label for="re-portions">Portions</label><input id="re-portions" name="portions" type="number" min="1" max="1000" required></div>
+      <div class="field"><label for="re-temps">Temps (minutes)</label><input id="re-temps" name="temps" type="number" min="1"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="re-tags">Mots-clés</label><input id="re-tags" name="tags" placeholder="pâtes, rapide"></div>
+      <div class="field"><label><input id="re-favori" name="favori" type="checkbox"> Favorite</label></div>
+    </div>
+    <div class="field"><label for="re-ingredients">Ingrédients</label><textarea id="re-ingredients" name="ingredients_texte" rows="7" placeholder="500 g de bœuf haché&#10;1 oignon&#10;une pincée de sel&#10;parmesan (facultatif)"></textarea><span class="hint">Un par ligne, comme tu l'écrirais.</span></div>
+    <div class="field"><label for="re-etapes">Étapes</label><textarea id="re-etapes" name="etapes" rows="6"></textarea></div>
+    <div class="row">
+      <div class="field"><label for="re-notes">Notes</label><textarea id="re-notes" name="notes" rows="3"></textarea></div>
+      <div class="field"><label for="re-variantes">Variantes</label><textarea id="re-variantes" name="variantes" rows="3"></textarea></div>
+    </div>
+    <div class="field"><label for="re-source">Source</label><input id="re-source" name="source" maxlength="300" placeholder="un livre, un lien, quelqu'un"></div>
+    <p id="re-error" class="err" role="alert" hidden></p>
+    <div class="actions">
+      <button id="re-cancel" type="button">Annuler</button>
+      <button class="btn primary" type="submit">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<section role="tabpanel" id="panel-semaine" aria-labelledby="tab-semaine" hidden>
+  <div class="bar">
+    <button id="w-prev" type="button" aria-label="Semaine précédente">‹</button>
+    <h2 id="w-title" style="margin:0;flex:1">Semaine</h2>
+    <button id="w-now" type="button" hidden>Cette semaine</button>
+    <button id="w-next" type="button" aria-label="Semaine suivante">›</button>
+  </div>
+  <form id="w-add" class="bar">
+    <select id="w-recette" aria-label="Recette" required style="flex:2 1 12rem"></select>
+    <input id="w-portions" type="number" min="1" max="1000" aria-label="Portions" style="flex:0 0 6rem">
+    <select id="w-jour" aria-label="Jour" style="flex:1 1 8rem"></select>
+    <button class="btn primary" type="submit">Ajouter</button>
+  </form>
+  <p id="w-msg" role="status" hidden></p>
+  <ul id="w-list" class="items"></ul>
+  <p id="w-empty" class="empty" hidden>Aucun plat cette semaine.</p>
+</section>
+
+<section role="tabpanel" id="panel-courses" aria-labelledby="tab-courses" hidden>
+  <div class="bar">
+    <button id="c-prev" type="button" aria-label="Semaine précédente">‹</button>
+    <h2 id="c-title" style="margin:0;flex:1">Courses</h2>
+    <button id="c-now" type="button" hidden>Cette semaine</button>
+    <button id="c-next" type="button" aria-label="Semaine suivante">›</button>
+  </div>
+  <p id="c-summary" class="mute"></p>
+  <form id="c-add" class="bar">
+    <input id="c-text" placeholder="Ajouter à la main : « lessive », « 2 l lait »" aria-label="Ajouter à la main" maxlength="120" autocomplete="off">
+    <button type="submit">Ajouter</button>
+    <button id="c-clear" type="button">Vider les cochés</button>
+  </form>
+  <p id="c-msg" class="err" role="alert" hidden></p>
+  <div id="c-list"></div>
+  <p id="c-empty" class="empty" hidden>Rien à acheter : ajoute des plats dans l'onglet Semaine.</p>
+</section>
+
+<dialog id="d-editor" aria-labelledby="d-title">
+  <form id="d-form" class="form" method="dialog">
+    <h2 id="d-title">Plat</h2>
+    <div class="row">
+      <div class="field"><label for="d-portions">Portions</label><input id="d-portions" type="number" min="1" max="1000" required></div>
+      <div class="field"><label for="d-jour">Jour</label><select id="d-jour"></select></div>
+    </div>
+    <p id="d-error" class="err" role="alert" hidden></p>
+    <div class="actions">
+      <button id="d-cancel" type="button">Annuler</button>
+      <button class="btn primary" type="submit">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<section role="tabpanel" id="panel-ingredients" aria-labelledby="tab-ingredients" hidden>
+  <div class="bar">
+    <input id="search" type="search" placeholder="Chercher un ingrédient (nom ou autre nom)" aria-label="Chercher un ingrédient">
+    <button id="add" class="btn primary" type="button">Ajouter</button>
+  </div>
+  <p id="count" class="mute"></p>
+  <div id="list"></div>
+</section>
+
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="form" class="form" method="dialog">
+    <h2 id="editor-title">Ingrédient</h2>
+    <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" required maxlength="80"></div>
+    <div class="field"><label for="f-alias">Autres noms</label><input id="f-alias" name="alias"><span class="hint">Séparés par des virgules : « oignon jaune, oignons ».</span></div>
+    <div class="row">
+      <div class="field"><label for="f-rayon">Rayon</label><input id="f-rayon" name="rayon" required list="rayons"></div>
+      <div class="field"><label for="f-unite">Compté en</label><select id="f-unite" name="unite"><option value="g">grammes</option><option value="ml">millilitres</option><option value="piece">pièces</option></select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="f-poids">Poids d'une pièce (g)</label><input id="f-poids" name="poids_piece" inputmode="decimal"><span class="hint">Pour compter en pièces ce qui se pèse.</span></div>
+      <div class="field"><label for="f-densite">Densité (g par ml)</label><input id="f-densite" name="densite" inputmode="decimal"><span class="hint">Pour peser ce qui se mesure en cuillères.</span></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="f-paquet">Paquet vendu (dans l'unité)</label><input id="f-paquet" name="paquet_quantite" inputmode="decimal"></div>
+      <div class="field"><label for="f-paquet-libelle">Nom du paquet</label><input id="f-paquet-libelle" name="paquet_libelle" placeholder="paquet de 500 g"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="f-lieu">Rangé</label><select id="f-lieu" name="lieu_defaut"><option value="">—</option><option value="frigo">Frigo</option><option value="congelateur">Congélateur</option><option value="placard">Placard</option><option value="cellier">Cellier</option><option value="autre">Ailleurs</option></select></div>
+      <div class="field"><label for="f-duree">Se garde ouvert (jours)</label><input id="f-duree" name="duree_conseillee" inputmode="numeric"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label><input id="f-base" name="base" type="checkbox"> Produit de base</label><span class="hint">Racheté quand il passe sous son seuil.</span></div>
+      <div class="field"><label for="f-seuil">Seuil (dans l'unité)</label><input id="f-seuil" name="seuil" inputmode="decimal"></div>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <div class="actions">
+      <button id="remove" class="danger" type="button">Supprimer</button>
+      <button id="cancel" type="button">Annuler</button>
+      <button class="btn primary" type="submit">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+<datalist id="rayons"></datalist>
+
+<footer class="mute">
+  <p>Serveur : <span id="health">…</span></p>
+  <p id="push" hidden>Notifications : <span id="push-state">…</span> <button id="push-on" type="button" hidden>Activer</button> <button id="push-off" type="button" hidden>Désactiver</button> <button id="push-test" type="button" hidden>Tester</button></p>
+  <p data-dev-only>Mode dev : l'API est sous <code>/api/</code>, la page dans <code>web/</code>.</p>
+</footer>
+<script type="module" src="/app.js"></script>
+<script src="/devkit/devkit.js" data-app="garde-manger" data-version="0.1.0"></script>
+</body>
+</html>

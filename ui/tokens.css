@@ -1,0 +1,76 @@
+/* The hub kit's role tokens (kit 0.18.0, hub-apps ADR-056; brain wi-brain-hub-ui-tokens).
+   One set of role names every kit page reads, light and dark: light-dark() under color-scheme, which the devkit's
+   day/night button sets with <html data-theme> (ADR-008) and the system's otherwise. The values are the dataviz
+   reference palette's (its chrome, inks, eight categorical slots in their fixed order, status steps); an app may set
+   its own values under the same names, after this file, and add names of its own. Never a hex literal in an app's
+   rules: a token. The names are a contract (--ui-*): a minor kit adds names, a change of meaning is a major. */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces and inks. --ui-bg is the page plane, --ui-panel a card or a chart's surface. */
+  --ui-bg: light-dark(#f9f9f9, #0b0b0b);
+  --ui-panel: light-dark(#ffffff, #191919);
+  --ui-ink: light-dark(#191919, #efefef);
+  --ui-mute: light-dark(#666666, #9c9c9c);
+  --ui-line: light-dark(#e7e7e7, #303030);
+  --ui-rule: light-dark(#c2c2c2, #474747);
+  --ui-ring: light-dark(rgba(11, 11, 11, 0.10), rgba(255, 255, 255, 0.10));
+  --ui-backdrop: rgba(0, 0, 0, 0.4);
+
+  /* The accent: links, the primary button, focus. Text-safe on bg and panel (4.5:1); --ui-on-accent on its fill. */
+  --ui-accent: light-dark(#1b64be, #6aabf1);
+  --ui-on-accent: light-dark(#ffffff, #0b0b0b);
+
+  /* Status: reserved for state, never a series; always beside an icon and a label (marks, 3:1 on dark only).
+     --ui-good-text is the success ink for text. */
+  --ui-good: #0aac23;
+  --ui-warn: #fbb315;
+  --ui-serious: #f18a59;
+  --ui-critical: #dc3c3d;
+  --ui-good-text: light-dark(#006c10, #53c556);
+
+  /* Categorical series, in this fixed order, never cycled: a ninth series folds into « Other » or a facet. Text
+     never wears a series colour (labels keep --ui-ink and --ui-mute). */
+  --ui-series-1: light-dark(#257de0, #338ced);
+  --ui-series-2: light-dark(#f47230, #e76624);
+  --ui-series-3: light-dark(#00b894, #00a888);
+  --ui-series-4: light-dark(#f2a600, #d28e05);
+  --ui-series-5: light-dark(#ee7fac, #e24d8b);
+  --ui-series-6: light-dark(#008a17, #0aac23);
+  --ui-series-7: light-dark(#6a4ce2, #9887ef);
+  --ui-series-8: light-dark(#ec4647, #eb6263);
+
+  /* Type: the system's sans, offline (no web font). Tabular figures only where columns align. */
+  --ui-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ui-font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --ui-text-sm: 0.875rem;
+  --ui-text: 1rem;
+  --ui-text-lg: 1.25rem;
+  --ui-text-xl: 1.75rem;
+
+  /* Space, radius, targets. */
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 24px;
+  --ui-space-6: 32px;
+  --ui-radius: 8px;
+  --ui-radius-sm: 4px;
+  --ui-target: 44px;
+  --ui-wrap: 1120px;
+
+  /* Motion (the owner, 2026-12-07): three durations, an easing per job, never linear for an interface transition.
+     Enter eases out, leave eases in, a move eases in and out. base.css turns every transition off under
+     prefers-reduced-motion; wi-brain-hub-ui-motion builds the behaviours (enter, leave, drawer, skeleton) on these. */
+  --ui-dur-fast: 120ms;
+  --ui-dur-base: 200ms;
+  --ui-dur-slow: 250ms;
+  --ui-ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ui-ease-leave: cubic-bezier(0.4, 0, 1, 1);
+  --ui-ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+  --ui-shift: 6px;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
