@@ -2,6 +2,7 @@
   "name": "garde-manger",
   "version": "0.1.0",
   "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
   "description": "Garde-manger (from the hub's app kit, web template)",
   "type": "module",
   "engines": {
