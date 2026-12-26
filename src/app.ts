@@ -1,5 +1,5 @@
 // Garde-manger's routes, on any host (the Node server here, a Workers entry later): its API under /api/ (SPEC §5). The
-// hub's health check reads GET /api/health (the manifest's server.health, hub-apps ADR-022). The server listens on
+// hub's health check reads GET /api/health (the manifest's server.health, ADR-022). The server listens on
 // 127.0.0.1 only and has one user, the household on this PC (the kit's local mode): no sign-in yet.
 import { Hono, type Context } from "hono";
 import { InputError, parseNewIngredient } from "./core/catalogue.ts";

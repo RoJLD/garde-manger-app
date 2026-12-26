@@ -1,5 +1,5 @@
 // Garde-manger's two retained states on the hub's bus (SPEC §6, contract 2, the registry's decided topics), their
-// data version 1 (hub-apps contracts/schemas/data/garde-manger.etat.*.schema.json):
+// data version 1 (hub contracts/schemas/data/garde-manger.etat.*.schema.json):
 //   hub/garde-manger/etat/courses     the week's list still to buy, for the phone, Foyer and the cockpit;
 //   hub/garde-manger/etat/a_consommer the products to finish first, for the Ulanzi's morning card and the cockpit.
 // Small on purpose: what a card shows, never the whole store. No Node import.

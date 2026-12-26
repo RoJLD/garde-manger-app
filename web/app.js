@@ -1,7 +1,7 @@
 // Garde-manger's page: the Stock screen (the products by place, a typed line to add one, « à consommer d'abord »,
 // SPEC §2), the Ingrédients screen (the catalogue: search, read, add, edit, remove, SPEC §3), its server's health, its
 // service worker (/sw.js, the kit's PWA piece) and the app's notifications (the kit's push helper, /kit/push.js,
-// hub-apps ADR-038). The logic without the DOM is in logic.js, tested.
+// ADR-038). The logic without the DOM is in logic.js, tested.
 import {
   byAisle,
   byPlace,
@@ -722,7 +722,7 @@ fetch("/api/health")
   .then((h) => { $("health").textContent = h.ok ? "en marche" : "en panne"; })
   .catch(() => { $("health").textContent = "ne répond pas"; });
 
-// The browser installs the app and opens it offline (hub-apps ADR-028); a refusal (a browser without it) changes nothing.
+// The browser installs the app and opens it offline (ADR-028); a refusal (a browser without it) changes nothing.
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => undefined);
 
 // The notifications: shown only where they can work (a secure page, a service worker, the server's key). The

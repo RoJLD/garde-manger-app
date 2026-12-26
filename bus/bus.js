@@ -1,6 +1,6 @@
-// The hub's bus contract 2 (hub-apps docs/bus.md, contracts/README.md, ADR-040 and ADR-045): topics, the message,
+// The hub's bus contract 2 (hub docs/bus.md, contracts/README.md, ADR-040 and ADR-045): topics, the message,
 // the registry of topics, who may publish and read what. Plain ES module, no dependency, the same file in a page, a
-// Node server and the hub's bridge (hub-apps bus/). An app keeps working without the bus: nothing here opens a
+// Node server and the hub's bridge (hub bus/). An app keeps working without the bus: nothing here opens a
 // connection (see node.js and web.js for that). Messages of contract 1 are still read (`decode`), never published.
 import { MESSAGE_1_SCHEMA, MESSAGE_SCHEMA, PARTIES, TOPICS } from './registry.js';
 import { validate as check } from './schema.js';
@@ -240,7 +240,7 @@ export function refusal(app, topic, extra = [], opts = {}) {
     return `${app} may not publish on ${topic}`;
   }
   const e = entryOf(topic);
-  if (!e) return `${topic} is not in the registry (hub-apps contracts/topics.json)`;
+  if (!e) return `${topic} is not in the registry (hub contracts/topics.json)`;
   if (e.status === 'retired') return `${topic} is retired${e.replaced_by ? `: ${e.replaced_by} replaces it` : ''}`;
   return null;
 }

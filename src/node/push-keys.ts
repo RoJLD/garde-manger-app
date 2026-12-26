@@ -1,4 +1,4 @@
-// Garde-manger's Web Push keys (VAPID, hub-apps ADR-038): a plan, then --apply makes the pair. The public key goes into
+// Garde-manger's Web Push keys (VAPID, ADR-038): a plan, then --apply makes the pair. The public key goes into
 // push.json (committed: the page subscribes with it); the private key into the brain's secrets store,
 // <BRAIN_HOME>\secrets\<push.json secret> (or the path in BRAIN_SECRET_<NAME>), never in git, never printed. A new
 // pair ends every device's subscription: --replace only. install.ps1's step `push` runs it.
