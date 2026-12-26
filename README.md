@@ -2,6 +2,8 @@
 
 What there is to eat at home, the recipes, the dishes of the week and the shopping list, which subtracts what is in stock. An installable web app, in French.
 
+For a household that wants to waste less and stop buying again what it already has. The app is made for a single household first.
+
 ## Run it
 
 Node.js 24 or later, and [pnpm](https://pnpm.io).
