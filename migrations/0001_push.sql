@@ -1,4 +1,4 @@
--- The devices that receive this app's notifications (Web Push, hub-apps ADR-038): one row per browser
+-- The devices that receive this app's notifications (Web Push, ADR-038): one row per browser
 -- subscription, its push service's endpoint as the key, the user it belongs to, and the two keys the message is
 -- encrypted for. Removed when the device unsubscribes or the push service answers 404 or 410.
 CREATE TABLE IF NOT EXISTS push_subscriptions (

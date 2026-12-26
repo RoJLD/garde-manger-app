@@ -1,4 +1,4 @@
-// Garde-manger on the hub's bus (hub-apps docs/bus.md, contract 2; SPEC §6) through the kit's client (bus/node.js),
+// Garde-manger on the hub's bus (hub docs/bus.md, contract 2; SPEC §6) through the kit's client (bus/node.js),
 // as the identity « garde-manger »: it publishes its two retained states (src/core/bus.ts) at start, after each change
 // of the household's data (debounced), and every hour (« à consommer d'abord » moves with the day). Without HUB_BUS_URL
 // (or the mqtt package) it is off and says why; Garde-manger works the same, nothing is published.

@@ -1,4 +1,4 @@
-/* The hub kit's role tokens (kit 0.18.0, hub-apps ADR-056; brain wi-brain-hub-ui-tokens).
+/* The hub kit's role tokens (kit 0.18.0, ADR-056).
    One set of role names every kit page reads, light and dark: light-dark() under color-scheme, which the devkit's
    day/night button sets with <html data-theme> (ADR-008) and the system's otherwise. The values are the dataviz
    reference palette's (its chrome, inks, eight categorical slots in their fixed order, status steps); an app may set
@@ -62,7 +62,7 @@
 
   /* Motion (the owner, 2026-12-07): three durations, an easing per job, never linear for an interface transition.
      Enter eases out, leave eases in, a move eases in and out. base.css turns every transition off under
-     prefers-reduced-motion; wi-brain-hub-ui-motion builds the behaviours (enter, leave, drawer, skeleton) on these. */
+     prefers-reduced-motion; the backlog builds the behaviours (enter, leave, drawer, skeleton) on these. */
   --ui-dur-fast: 120ms;
   --ui-dur-base: 200ms;
   --ui-dur-slow: 250ms;

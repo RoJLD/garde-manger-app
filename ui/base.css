@@ -1,4 +1,4 @@
-/* The hub kit's base CSS (kit 0.18.0, hub-apps ADR-056; brain wi-brain-hub-ui-tokens): the classes the kit
+/* The hub kit's base CSS (kit 0.18.0, ADR-056): the classes the kit
    pages repeat, on the role tokens of tokens.css (load it first). Native HTML first (UI-4): <dialog>, <details>,
    popover and these classes; no component library. Every rule sits in :where(), so it weighs nothing and an app's own
    rule of the same name wins. Targets 44 px, a visible focus, both themes, motion on the tokens and none under

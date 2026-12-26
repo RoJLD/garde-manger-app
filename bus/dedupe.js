@@ -1,4 +1,4 @@
-// The register of the event ids a consumer already handled (hub-apps docs/bus.md, « Idempotence »): QoS 1 may deliver
+// The register of the event ids a consumer already handled (hub docs/bus.md, « Idempotence »): QoS 1 may deliver
 // a message twice, and an emitter may send one again after a restart; each counts once. No dependency.
 
 /**

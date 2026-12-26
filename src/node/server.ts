@@ -1,6 +1,6 @@
 // Garde-manger on this PC: the kit's Node server (@hub/web-kit, ADR-017) on 127.0.0.1, its routes, then web/, the
 // devkit, the kit's UI layer under /ui (tokens.css, base.css: ADR-056) and the kit's page modules under /kit (the
-// offline outbox, hub-apps ADR-028; the push helper, ADR-038). The hub starts its bundle (`pnpm build` writes
+// offline outbox, ADR-028; the push helper, ADR-038). The hub starts its bundle (`pnpm build` writes
 // dist/server.js; `hub.ps1 launch garde-manger`, its manifest's launcher) with --port; `pnpm start` runs these sources alone,
 // through tsx.
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
@@ -54,7 +54,7 @@ if (seeded) console.log(`garde-manger: the catalogue seeded with ${seeded} ingre
 // The stock, and the household's first places when it has none (Frigo, Congélateur, Placards, Cellier).
 const stock = new Stock(db, catalogue);
 if (await stock.ensurePlaces()) console.log("garde-manger: the default places written");
-// The devkit's Backlog panel (hub-apps ADR-032): GET /api/hub/dev, the brain's reads for this app's project, on
+// The devkit's Backlog panel (ADR-032): GET /api/hub/dev, the brain's reads for this app's project, on
 // 127.0.0.1 only, never a write. Its project is the manifest's dev.project.
 const recipes = new Recipes(db, catalogue);
 const week = new Week(db, recipes, stock);
@@ -87,7 +87,7 @@ const bus = await connectStates({
 });
 const routes = createApp({ catalogue, stock, recipes, week, list, ai, bus });
 routes.route("/", devRoutes({ project: "garde-manger", root: REPO }));
-// Web Push (hub-apps ADR-038): the page subscribes with push.json's public key; the server sends once the private
+// Web Push (ADR-038): the page subscribes with push.json's public key; the server sends once the private
 // key is in the brain's secrets store and push.json names a contact (install.ps1's step push, then its subject).
 const keys = loadPushKeys(REPO);
 const push = createPush({

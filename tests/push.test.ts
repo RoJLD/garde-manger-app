@@ -1,4 +1,4 @@
-// The kit's Web Push piece (hub-apps ADR-038): the store's table, the service worker's handlers, the page's button
+// The kit's Web Push piece (ADR-038): the store's table, the service worker's handlers, the page's button
 // and the key step, whose plan writes nothing and whose apply never prints the private key.
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -36,7 +36,7 @@ describe("the push piece's files", () => {
     // none before the key step, then the 65-byte point (87 base64url characters)
     if (cfg.publicKey !== null) expect(cfg.publicKey).toMatch(/^B[A-Za-z0-9_-]{86}$/);
     expect(cfg.secret).toMatch(/^hub-.+-vapid$/);
-    expect(Object.keys(cfg).sort()).toEqual(["publicKey", "secret", "subject"]);
+    expect(Object.keys(cfg).sort()).toEqual(["publicKey", "secret", "secret_is", "subject"]);
   });
 });
 

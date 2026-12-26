@@ -1,8 +1,8 @@
-// Garde-manger's service worker, from the hub's app kit (PWA piece, hub-apps ADR-028): the app shell from its cache, so the
+// Garde-manger's service worker, from the hub's app kit (PWA piece, ADR-028): the app shell from its cache, so the
 // installed app opens offline; the API (/api/, /auth/) is never cached here: what the page writes offline goes to the
 // kit's outbox (/kit/outbox.js), replayed once the network is back. The kit's server serves this file no-cache, so a
 // new shell reaches the installed app. Raise VERSION with any change of SHELL; add the page's own files to SHELL.
-// It also shows the app's notifications (Web Push, hub-apps ADR-038): the push and notificationclick handlers below.
+// It also shows the app's notifications (Web Push, ADR-038): the push and notificationclick handlers below.
 const VERSION = "garde-manger-shell-v1";
 const OFFLINE = "/offline.html";
 const SHELL = ["/", "/index.html", "/app.js", OFFLINE, "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png", "/devkit/devkit.js", "/ui/tokens.css", "/ui/base.css", "/kit/push.js"];
@@ -52,7 +52,7 @@ self.addEventListener("fetch", (event) => {
   );
 });
 
-// Web Push (hub-apps ADR-038): the server's message shown as a notification, the app's icon on it; none is ever made
+// Web Push (ADR-038): the server's message shown as a notification, the app's icon on it; none is ever made
 // up here. The server sends { title, body, url, tag } (@hub/web-kit/push's notify); a message with the same tag
 // replaces the last one.
 self.addEventListener("push", (event) => {

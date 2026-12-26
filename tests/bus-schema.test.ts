@@ -1,5 +1,5 @@
-// The two states' data against the hub's registry schemas (hub-apps contracts/schemas/data/garde-manger.etat.*), when
-// the hub-apps checkout sits beside this repo (skipped otherwise: the schemas are hub-apps', not copied here).
+// The two states' data against the hub's registry schemas (hub contracts/schemas/data/garde-manger.etat.*), when
+// the hub checkout sits beside this repo (skipped otherwise: the schemas are the hub's, not copied here).
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -7,7 +7,7 @@ import { coursesData, firstData } from "../src/core/bus.ts";
 import { SEED } from "../src/core/seed.ts";
 import { memoryStores, NOW } from "./helpers.ts";
 
-const HUB = process.env.HUB_APPS_ROOT ?? fileURLToPath(new URL("../../hub-apps/", import.meta.url));
+const HUB = process.env.HUB_APPS_ROOT ?? fileURLToPath(new URL("../../hub/", import.meta.url));
 const schemaFile = (name: string) => `${HUB}/contracts/schemas/data/garde-manger.etat.${name}.schema.json`;
 const ready = existsSync(schemaFile("courses")) && existsSync(`${HUB}/contracts/tools/schema.mjs`);
 

@@ -1,4 +1,4 @@
-// The bus for an app's Node server (hub-apps docs/bus.md), contract 2: publish under its own prefix, subscribe to
+// The bus for an app's Node server (hub docs/bus.md), contract 2: publish under its own prefix, subscribe to
 // what the registry lists for it, read states, handle each event once. Off when HUB_BUS_URL is not set or the `mqtt`
 // package is not installed: every call then does nothing and says so, so the app keeps working without the bus.
 // The password: opts.password, else the app's own HUB_BUS_PASSWORD_<ID> (passwordVar in bus.js: HUB_BUS_PASSWORD_ENVIES
@@ -91,7 +91,7 @@ export async function connectBus(opts) {
      * event id; returns the unsubscribe. Throws when the registry and the manifest do not let the app read the filter.
      */
     subscribe(filter, fn) {
-      if (!canRead(app, filter, reads)) throw new Error(`bus: ${app} may not read ${filter}: the registry does not list it as a consumer (hub-apps contracts/topics.json), nor its manifest's bus.reads`);
+      if (!canRead(app, filter, reads)) throw new Error(`bus: ${app} may not read ${filter}: the registry does not list it as a consumer (hub contracts/topics.json), nor its manifest's bus.reads`);
       const h = { filter, fn };
       handlers.add(h);
       client.subscribe(filter, { qos: 1 });
